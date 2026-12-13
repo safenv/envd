@@ -1,4 +1,3 @@
-// Control socket: the operator's only way to add, list and remove secrets.
 #pragma once
 
 #include <string>

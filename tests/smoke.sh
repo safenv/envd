@@ -1,5 +1,5 @@
 #!/bin/sh
-# End-to-end M0 check against a real daemon. Run as root: ./tests/smoke.sh build/envd
+# End-to-end check against a real daemon. Run as root: ./tests/smoke.sh build/envd
 set -eu
 dir=$(mktemp -d)
 cp "$1" "$dir/envd"   # somewhere another uid can execute it

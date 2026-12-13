@@ -52,7 +52,6 @@ std::optional<uint64_t> parse_duration(std::string_view s) {
   return n * mult;
 }
 
-// Sends one request and returns the OK header, or prints why not.
 std::optional<json> call(uint8_t type, const json& header, std::span<const uint8_t> payload = {}) {
   std::string path = socket_path();
   sockaddr_un addr{};

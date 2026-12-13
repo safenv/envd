@@ -1,4 +1,3 @@
-// One self-check for wire, arena and the control handlers. Exits non-zero on the first failure.
 #undef NDEBUG
 #include <array>
 #include <cassert>
@@ -61,7 +60,6 @@ static void test_arena() {
   assert(a.add("w", 300, 0).data() == z.data() + 300);
   assert(a.add("v", 200, 0).data() == y.data());
 
-  // Expiry zeroes too.
   auto t = a.add("t", 8, 1000);
   std::memset(t.data(), 0xBB, t.size());
   a.reap(999);
@@ -71,8 +69,6 @@ static void test_arena() {
   for (uint8_t b : t) assert(b == 0);
   assert(a.with("x", [](auto) {}));                 // never-expiring entries survive
 }
-
-// --- control handlers, driven over a socketpair ---
 
 struct Reply {
   uint8_t type;
@@ -86,7 +82,7 @@ static Reply roundtrip(int fd, uint8_t type, std::string_view header, std::strin
   auto deadline = wire::Clock::now() + 5s;
   assert(wire::read_exact(fd, pre, sizeof pre, deadline));
   auto head = wire::parse_head(pre);
-  assert(head && head->payload_len == 0);  // no reply ever carries a payload in M0
+  assert(head && head->payload_len == 0);  // no reply carries a payload
   std::string hdr(head->header_len, '\0');
   assert(wire::read_exact(fd, hdr.data(), hdr.size(), deadline));
   return {head->type, json::parse(hdr)};

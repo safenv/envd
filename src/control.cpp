@@ -25,7 +25,6 @@ namespace {
 constexpr auto kFrameDeadline = 5s;
 constexpr uint64_t kMaxTtl = 10ull * 365 * 86400;
 
-// Parses a header as a JSON object and rejects any key outside `allowed`.
 std::optional<json> parse_header(std::string_view s,
                                  std::initializer_list<std::string_view> allowed) {
   json j = json::parse(s, nullptr, /*allow_exceptions=*/false);
@@ -36,7 +35,7 @@ std::optional<json> parse_header(std::string_view s,
   return j;
 }
 
-// Names end up in logs, listings and (later) file paths: keep them boring.
+// Names end up in logs, listings and file paths.
 std::optional<std::string> header_name(const std::optional<json>& j) {
   if (!j || !j->contains("name") || !(*j)["name"].is_string()) return std::nullopt;
   auto name = (*j)["name"].get<std::string>();

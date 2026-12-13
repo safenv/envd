@@ -6,7 +6,6 @@
 #include <sys/mman.h>
 #include <system_error>
 
-// M0: anonymous mmap + mlock. memfd_secret with this as the fallback arrives in M3.
 Arena::Arena() {
   void* p = mmap(nullptr, kSize, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
   if (p == MAP_FAILED) throw std::system_error(errno, std::generic_category(), "arena mmap");
